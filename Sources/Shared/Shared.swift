@@ -113,20 +113,20 @@ enum TimerActions {
     }
 
     /// Banner only, no sound. Scheduled with the system, so it fires even if nothing is running.
-    static func scheduleDoneNotification(for s: TimerState) {
+    static func scheduleDoneNotification(for s: TimerState, completion: (@Sendable () -> Void)? = nil) {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: ["countdown"])
-        guard s.mode == .countdown, let end = s.anchor, end > Date() else { return }
+        guard s.mode == .countdown, let end = s.anchor, end > Date() else { completion?(); return }
         let interval = end.timeIntervalSinceNow
         let body = "Your \(formatDuration(s.duration)) countdown finished."
         center.requestAuthorization(options: [.alert]) { granted, _ in
-            guard granted else { return }
+            guard granted else { completion?(); return }
             let content = UNMutableNotificationContent()
             content.title = "Timer done"
             content.body = body
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, interval), repeats: false)
             UNUserNotificationCenter.current().add(
-                UNNotificationRequest(identifier: "countdown", content: content, trigger: trigger))
+                UNNotificationRequest(identifier: "countdown", content: content, trigger: trigger)) { _ in completion?() }
         }
     }
 }

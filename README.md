@@ -22,17 +22,17 @@ Requires macOS 14 or later. Builds for Apple Silicon and Intel.
 
 ### From a DMG
 
-Follow [Support/README-install.txt](Support/README-install.txt), which is also included in the DMG as "Read me first". The app is not notarized, so macOS blocks the first launch until you approve it.
+Download `ClockTimer.dmg` from the [latest release](https://github.com/OmSDeshmukh/ClockTimer/releases/latest) and follow [Support/README-install.txt](Support/README-install.txt), which is also in the DMG as "Read me first". The app is not notarized by Apple, so macOS blocks the first launch until you approve it.
 
 ### From source
 
-Needs the full Xcode app. The Command Line Tools alone cannot run `build.sh`.
+Needs Xcode or the free Command Line Tools (`xcode-select --install`).
 
 ```bash
 ./build.sh install
 ```
 
-This builds the app, **replaces** `/Applications/ClockTimer.app`, registers the widget and opens the app. It is signed to run locally on your own Mac. To sign with your Apple ID instead:
+This builds the app, **replaces** `/Applications/ClockTimer.app`, registers the widget and opens the app. It is ad-hoc signed, so it contains no name or email. To sign with your Apple ID instead (needs Xcode, and puts that email in the app):
 
 ```bash
 TEAM=<your team ID> ./build.sh install
@@ -83,7 +83,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it works, and [CHANGELO
 
 - **macOS blocks the app:** see the DMG install notes above.
 - **Widget is not listed:** open the app once from `/Applications`, then reopen Edit Widgets.
-- **No banner:** allow Clock Timer in System Settings → Notifications.
+- **No banner:** allow Clock Timer in System Settings → Notifications, and check that a Focus mode is not hiding it.
 - **Old design after an update:** raise `CFBundleVersion` in both `Support/*-Info.plist` files and reinstall.
 
 ## Uninstall
