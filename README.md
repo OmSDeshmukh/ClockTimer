@@ -4,6 +4,12 @@ A live clock with seconds, plus a countdown timer and stopwatch, as a widget for
 
 ![Small, medium and large widgets](docs/preview.png)
 
+## Why I made this
+
+I wanted to focus on a single task for a set time, say 25 minutes, and be able to see the time left whenever I glance at the widget. Pick one task, tap **25m**, and work until the banner appears.
+
+## Features
+
 - Start, pause and reset directly in the widget; the app does not open.
 - Small, medium and large sizes, in light and dark mode.
 - Silent banner when a countdown ends.
