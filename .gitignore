@@ -1,0 +1,7 @@
+.DS_Store
+build/
+dist/
+Preview/out/
+xcuserdata/
+*.xcuserstate
+*.dmg
