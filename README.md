@@ -89,3 +89,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it works, and [CHANGELO
 ## Uninstall
 
 Remove the widget and move Clock Timer to the Bin. To remove the saved timer too, delete `~/Library/Application Support/ClockTimer`.
+
+## License
+
+[MIT](LICENSE)
